@@ -17,7 +17,8 @@ Reads, assemblies, alignments and annotation output are not included. Raw data: 
 | Folder | Analysis | Manuscript |
 |---|---|---|
 | 01_read_sets_by_depth | read sets per isolate and depth; Hybracter sample sheet | Methods |
-| 02_autocycler_references | Autocycler 60× reference assemblies with Plassembler, polished with Medaka | Methods; S3 || 03_hybracter | Hybracter at 10×, 20×, 40× and 60× | Methods; S3; Table 1 |
+| 02_autocycler_references | Autocycler 60× reference assemblies with Plassembler | Methods; S3 |
+| 03_hybracter | Hybracter at 10×, 20×, 40× and 60× | Methods; S3; Table 1 |
 | 04_plasmid_concordance | structural concordance, actual depth, IS annotation, read support, tandem copy number, context synteny, PLSDB comparison, Hybracter gene loss, clustering of the Autocycler references | Results; Table 1; S3, S6, S9, S10b, S11, S12 |
 | 05_synteny | input description for the synteny figures | Figure 5 |
 | 06_read_typing_bart | carbapenemase and MLST typing from reads | Results; Table 1; S8a–c |
@@ -33,12 +34,12 @@ Reads, assemblies, alignments and annotation output are not included. Raw data: 
 
 ## 02_autocycler_references
 
-Autocycler v0.8.0 consensus assemblies from the 60× reads. For each isolate, two read subsets (`autocycler subsample --count 2`) were each assembled with Flye v2.9.6, Raven v1.8.3, miniasm v0.3/Minipolish v0.2.1, metaMDBG v1.4 and myloasm v0.7.0 (`carblot_pos/`, `carblot_neg/`). `rerun_autocycler_plassembler_v4.sh` regenerates the same subsamples, adds Plassembler v1.8.5 assemblies (PLSDB 2023_11_03_v2) and rebuilds the consensus (`compress`, `cluster`, `trim`, `resolve`, `combine`). `reference_check.sh` compares the references with and without Plassembler.
-`polish_autocycler_medaka.sh` polishes each consensus with Medaka v2.1.1 (model r1041_e82_400bps_bacterial_methylation) using the 60× reads and writes `autocycler_out/consensus_assembly_medaka.fasta`, which is the reference used in `04_plasmid_concordance`.
+Autocycler v0.8.0 consensus assemblies from the 60× reads. For each isolate, two read subsets (`autocycler subsample --count 2`) were each assembled with Flye v2.9.6, Raven v1.8.3, miniasm v0.3/Minipolish v0.2.1, metaMDBG v1.4 and myloasm v0.7.0 (`carblot_pos/`, `carblot_neg/`). `rerun_autocycler_plassembler_v4.sh` regenerates the same subsamples, adds Plassembler v1.8.5 assemblies (PLSDB 2023_11_03_v2) and rebuilds the consensus (`compress`, `cluster`, `trim`, `resolve`, `combine`). `reference_check.sh` compares the references with and without Plassembler. The consensus assemblies (`autocycler_out/consensus_assembly.fasta`) were used as references without further polishing.
 
+```bash
 MODE=check bash rerun_autocycler_plassembler_v4.sh
 sbatch --array=1-$(wc -l < isolate_dirs.txt)%20 rerun_autocycler_plassembler_v4.sh
-sbatch --array=1-$(wc -l < isolate_dirs.txt)%20 polish_autocycler_medaka.sh
+```
 
 ## 03_hybracter
 
@@ -119,5 +120,3 @@ python3 manuscript_statistics.py Supplementary_Tables_S1-S12.xlsx statistics_out
 ```
 
 Tested with Python 3.13, pandas 2, statsmodels 0.15.0, SciPy 1.18.1 and openpyxl 3.1.
-
-
