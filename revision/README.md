@@ -17,8 +17,7 @@ Reads, assemblies, alignments and annotation output are not included. Raw data: 
 | Folder | Analysis | Manuscript |
 |---|---|---|
 | 01_read_sets_by_depth | read sets per isolate and depth; Hybracter sample sheet | Methods |
-| 02_autocycler_references | Autocycler 60× reference assemblies with Plassembler | Methods; S3 |
-| 03_hybracter | Hybracter at 10×, 20×, 40× and 60× | Methods; S3; Table 1 |
+| 02_autocycler_references | Autocycler 60× reference assemblies with Plassembler, polished with Medaka | Methods; S3 || 03_hybracter | Hybracter at 10×, 20×, 40× and 60× | Methods; S3; Table 1 |
 | 04_plasmid_concordance | structural concordance, actual depth, IS annotation, read support, tandem copy number, context synteny, PLSDB comparison, Hybracter gene loss, clustering of the Autocycler references | Results; Table 1; S3, S6, S9, S10b, S11, S12 |
 | 05_synteny | input description for the synteny figures | Figure 5 |
 | 06_read_typing_bart | carbapenemase and MLST typing from reads | Results; Table 1; S8a–c |
