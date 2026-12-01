@@ -43,7 +43,7 @@ The revision analyses additionally need Autocycler, Hybracter, chewBBACA and bar
 
 ## Versions used (as in the revised Methods)
 
-Dorado v1.1.1 (model dna_r10.4.1_e8.2_400bps_sup@v5.0.0), Chopper v0.12, SeqKit v2.10.0, Rasusa v3.0.0 (seed 42), Flye v2.9.6, Medaka v2.1.1, Minimap2 v2.31, CheckM2 v1.1.0, Pathogenwatch v2.3.1, mlst v2.23.0, AMRFinderPlus v4.2.7 (database 2026-05-15.1), MOB-suite v3.1.8, Mash v2.3, pling v2.0.1. Revision analyses: Autocycler v0.8.0, Plassembler v1.8.5, Hybracter v0.14.1, chewBBACA v3.5.4, bart v0.1.2 with KMA v1.6.17, Bakta v1.11.4, Python v3.13 with statsmodels v0.15.0 and SciPy v1.18.1.
+Dorado v1.1.1 (model dna_r10.4.1_e8.2_400bps_sup@v5.0.0), Chopper v0.12, SeqKit v2.10.0, Rasusa v3.0.0 (seed 42), Flye v2.9.6, Medaka v2.1.1, Minimap2 v2.31, CheckM2 v1.1.0, Pathogenwatch v2.3.1, mlst v2.23.0, AMRFinderPlus v4.2.7 (database 2026-05-15.1), MOB-suite v3.1.9, Mash v2.3, pling v2.0.1. Revision analyses: Autocycler v0.8.0, Plassembler v1.8.5, Hybracter v0.14.1, chewBBACA v3.5.4, bart v0.1.2 with KMA v1.6.17, Bakta v1.11.4, Python v3.13 with statsmodels v0.15.0 and SciPy v1.18.1.
 
 ## Key parameters
 
