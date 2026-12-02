@@ -34,7 +34,7 @@ Reads, assemblies, alignments and annotation output are not included. Raw data: 
 
 ## 02_autocycler_references
 
-Autocycler v0.8.0 consensus assemblies from the 60× reads. For each isolate, two read subsets (`autocycler subsample --count 2`) were each assembled with Flye v2.9.6, Raven v1.8.3, miniasm v0.3/Minipolish v0.2.1, metaMDBG v1.4 and myloasm v0.7.0 (`carblot_pos/`, `carblot_neg/`). `rerun_autocycler_plassembler_v4.sh` regenerates the same subsamples, adds Plassembler v1.8.5 assemblies (PLSDB 2023_11_03_v2) and rebuilds the consensus (`compress`, `cluster`, `trim`, `resolve`, `combine`). `reference_check.sh` compares the references with and without Plassembler. The consensus assemblies (`autocycler_out/consensus_assembly.fasta`) were used as references without further polishing.
+Autocycler v0.8.0 consensus assemblies from the 60× reads. For each isolate, two read subsets (`autocycler subsample --count 2`) were each assembled with Flye v2.9.6, Raven v1.8.3, miniasm v0.3/Minipolish v0.2.1, metaMDBG v1.4 and myloasm v0.7.0 (`carblot_pos/`, `carblot_neg/`). `rerun_autocycler_plassembler_v4.sh` regenerates the same subsamples, adds Plassembler v1.8.5 assemblies (PLSDB 2023_11_03_v2) and rebuilds the consensus (`compress`, `cluster`, `trim`, `resolve`, `combine`). `reference_check.sh` compares the references with and without Plassembler. The consensus assemblies (`autocycler_out/consensus_assembly.fasta`) were used as references for the plasmid assemblies.
 
 ```bash
 MODE=check bash rerun_autocycler_plassembler_v4.sh
